@@ -1,0 +1,7 @@
+node_modules/
+assets/ffmpeg/*.exe
+dist/
+win-unpacked/
+*.log
+.DS_Store
+Thumbs.db
