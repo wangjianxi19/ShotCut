@@ -1,1 +1,0 @@
-D:\材料-自己做的\材料-自己做的\ShotCut AI视频剪辑\1-Windows电脑版\main.js
