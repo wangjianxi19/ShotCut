@@ -1,0 +1,74 @@
+{
+  "name": "shotcut-ai-windows",
+  "productName": "ShotCut AI 视频剪辑",
+  "version": "1.0.0",
+  "description": "ShotCut AI 视频剪辑 - Windows 电脑专业版",
+  "main": "main.js",
+  "author": "ShotCut",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.shotcut.ai.win",
+    "productName": "ShotCut AI 视频剪辑",
+    "directories": {
+      "output": "../5-安装包输出"
+    },
+    "extraResources": [
+      {
+        "from": "assets/ffmpeg/ffmpeg.exe",
+        "to": "ffmpeg/ffmpeg.exe"
+      }
+    ],
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "style.css", "tablet.css",
+      "app.js",
+      "license_zh.txt",
+      "assets/**/*",
+      "!assets/ffmpeg/**",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ShotCut AI 视频剪辑",
+      "runAfterFinish": true,
+      "license": "license_zh.txt",
+      "include": "installer.nsh",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "language": "2052",
+      "artifactName": "ShotCut-AI视频剪辑-安装程序-${version}.${ext}",
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "@ffmpeg-installer/ffmpeg": "^1.1.0"
+  }
+}
